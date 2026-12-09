@@ -2,6 +2,10 @@
 
 A small task board for the Decode Labs full-stack internship. This folder is week 1: a responsive page built with HTML, CSS, and JavaScript. Nothing here talks to a server yet.
 
+**Live site:** [https://abdullahzafar9.github.io/deskline/](https://abdullahzafar9.github.io/deskline/)
+
+Open that link in a browser. No install and no local server are required.
+
 ## What this page does
 
 - Lays out a header, board, method section, and footer that reflow from phone to desktop.
