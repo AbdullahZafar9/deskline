@@ -32,6 +32,22 @@ You can also open `index.html` directly. The page does not need a build step.
 | 768px and up | Navigation is inline. The form sits beside the list. |
 | 1024px and up | Wider desk, same structure, more room in the side rail. |
 
+## Screenshots
+
+Captured from the live site.
+
+### Phone
+
+![Deskline on a phone](screenshots/deskline-phone.png)
+
+### Tablet
+
+![Deskline on a tablet](screenshots/deskline-tablet.png)
+
+### Desktop
+
+![Deskline on a desktop](screenshots/deskline-desktop.png)
+
 ## Files
 
 - `index.html` — page structure
