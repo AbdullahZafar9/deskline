@@ -76,6 +76,7 @@
     visible.forEach(function (task) {
       var item = document.createElement("li");
       item.className = "task-card";
+      item.dataset.status = task.status;
 
       var header = document.createElement("header");
       var heading = document.createElement("h3");
@@ -184,6 +185,27 @@
       });
       render();
     });
+  });
+
+  var themeToggle = document.getElementById("theme-toggle");
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("deskline.theme", theme);
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+    );
+  }
+
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+  themeToggle.addEventListener("click", function () {
+    var next =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
+    applyTheme(next);
   });
 
   navToggle.addEventListener("click", function () {

@@ -3,15 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Deskline - a quiet board for the work in front of you</title>
+    <title>Deskline</title>
     <meta
       name="description"
       content="Deskline is a small task board. Add work, move it forward, and keep the day visible."
     />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("deskline.theme");
+        var theme =
+          saved ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -22,157 +33,160 @@
     <header class="site-header">
       <div class="shell header-bar">
         <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true"></span>
-          Deskline
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="brand-name">Deskline</span>
         </a>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          <span class="nav-toggle-bars" aria-hidden="true"></span>
-          <span class="nav-toggle-label">Menu</span>
-        </button>
+
         <nav id="site-nav" class="site-nav" aria-label="Primary">
           <a href="#board">Board</a>
-          <a href="#method">Method</a>
-          <a href="#about">About</a>
+          <a href="#notes">Notes</a>
         </nav>
+
+        <div class="header-tools">
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <path
+                d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="shell hero-grid">
+      <section id="board" class="workspace" aria-labelledby="board-title">
+        <header class="workspace-head">
           <div>
-            <p class="eyebrow">Week one · the interface</p>
-            <h1 id="hero-title">Keep today's work on one desk.</h1>
+            <p class="kicker">Board</p>
+            <h1 id="board-title">Today's desk</h1>
             <p class="lede">
-              Deskline is a small board for tasks you can actually finish.
-              Add a line of work, move it from open to done, and see the
-              shape of the day without a second app.
+              One list for the work in front of you. Tasks stay in this browser
+              until a later week connects a server.
             </p>
-            <a class="button" href="#board">Open the board</a>
           </div>
-          <aside class="hero-card" aria-label="Today at a glance">
-            <p class="hero-card-kicker">On the desk</p>
-            <ol class="hero-list">
-              <li><span>01</span> Write the thing in one sentence.</li>
-              <li><span>02</span> Mark it open, doing, or done.</li>
-              <li><span>03</span> Leave the rest of the tab alone.</li>
-            </ol>
-          </aside>
-        </div>
-      </section>
-
-      <section id="board" class="board" aria-labelledby="board-title">
-        <div class="shell">
-          <div class="section-head">
-            <h2 id="board-title">The board</h2>
-            <p>Tasks stay in this browser until a later week connects a server.</p>
-          </div>
-
-          <div class="board-grid">
-            <div class="board-side">
-              <dl class="stats" aria-live="polite">
-                <div>
-                  <dt>Open</dt>
-                  <dd id="count-open">0</dd>
-                </div>
-                <div>
-                  <dt>Doing</dt>
-                  <dd id="count-doing">0</dd>
-                </div>
-                <div>
-                  <dt>Done</dt>
-                  <dd id="count-done">0</dd>
-                </div>
-              </dl>
-
-              <form id="task-form" class="task-form" novalidate>
-                <h3>Add a task</h3>
-                <div class="field">
-                  <label for="task-title">Title</label>
-                  <input
-                    id="task-title"
-                    name="title"
-                    type="text"
-                    maxlength="80"
-                    required
-                    autocomplete="off"
-                    placeholder="Ship the week-one page"
-                  />
-                </div>
-                <div class="field">
-                  <label for="task-details">Details <span class="optional">(optional)</span></label>
-                  <textarea
-                    id="task-details"
-                    name="details"
-                    maxlength="240"
-                    rows="3"
-                    placeholder="What does finished look like?"
-                  ></textarea>
-                </div>
-                <p id="form-error" class="form-error" role="alert" hidden></p>
-                <button class="button" type="submit">Add to the board</button>
-              </form>
+          <dl class="stats" aria-live="polite">
+            <div>
+              <dt>Open</dt>
+              <dd id="count-open">0</dd>
             </div>
+            <div>
+              <dt>Doing</dt>
+              <dd id="count-doing">0</dd>
+            </div>
+            <div>
+              <dt>Done</dt>
+              <dd id="count-done">0</dd>
+            </div>
+          </dl>
+        </header>
 
-            <div class="board-main">
+        <div class="workspace-body">
+          <form id="task-form" class="composer" novalidate>
+            <h2>New task</h2>
+            <div class="field">
+              <label for="task-title">Title</label>
+              <input
+                id="task-title"
+                name="title"
+                type="text"
+                maxlength="80"
+                required
+                autocomplete="off"
+                placeholder="Ship the week-one page"
+              />
+            </div>
+            <div class="field">
+              <label for="task-details">
+                Details <span class="optional">optional</span>
+              </label>
+              <textarea
+                id="task-details"
+                name="details"
+                maxlength="240"
+                rows="4"
+                placeholder="What does finished look like?"
+              ></textarea>
+            </div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button class="button" type="submit">Add to the board</button>
+          </form>
+
+          <div class="board-main">
+            <div class="board-toolbar">
               <div class="filters" role="group" aria-label="Filter tasks">
                 <button type="button" class="chip is-active" data-filter="all">All</button>
                 <button type="button" class="chip" data-filter="open">Open</button>
                 <button type="button" class="chip" data-filter="doing">Doing</button>
                 <button type="button" class="chip" data-filter="done">Done</button>
               </div>
-              <p id="board-status" class="visually-hidden" aria-live="polite"></p>
-              <ul id="task-list" class="task-list"></ul>
-              <p id="empty-state" class="empty-state" hidden>
-                Nothing in this view. Add a task, or switch the filter.
-              </p>
             </div>
+            <p id="board-status" class="visually-hidden" aria-live="polite"></p>
+            <ul id="task-list" class="task-list"></ul>
+            <p id="empty-state" class="empty-state" hidden>
+              Nothing in this view. Add a task, or switch the filter.
+            </p>
           </div>
         </div>
       </section>
 
-      <section id="method" class="method" aria-labelledby="method-title">
-        <div class="shell method-grid">
-          <h2 id="method-title">Built as a page first.</h2>
+      <section id="notes" class="notes" aria-labelledby="notes-title">
+        <div class="shell notes-grid">
+          <div>
+            <p class="kicker">Notes</p>
+            <h2 id="notes-title">How this page is built</h2>
+          </div>
           <ul>
             <li>
-              <strong>Semantic structure.</strong>
-              Header, navigation, main, and footer so the page has a map.
+              <strong>Structure</strong>
+              <span>Header, board, and notes use landmarks a screen reader can map.</span>
             </li>
             <li>
-              <strong>Mobile first.</strong>
-              One column on a phone. A side rail appears from 768px, and the
-              full desk layout from 1024px.
+              <strong>Layout</strong>
+              <span>One column on a phone. The composer sits beside the list from 768px.</span>
             </li>
             <li>
-              <strong>Plain JavaScript.</strong>
-              The form, filters, and status changes run in the browser. No
-              framework, no server, no account.
+              <strong>Behavior</strong>
+              <span>Filters, status changes, and the theme switch run in plain JavaScript.</span>
             </li>
           </ul>
-        </div>
-      </section>
-
-      <section id="about" class="about" aria-labelledby="about-title">
-        <div class="shell">
-          <h2 id="about-title">About Deskline</h2>
-          <p>
-            Deskline is the interface milestone of a one-month full-stack
-            build. Later weeks add an API, a database, and a live connection
-            between this page and that server. This version is only the desk.
-          </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="shell footer-bar">
-        <p>Deskline · a responsive task board</p>
+        <p>Deskline</p>
         <p>HTML, CSS, and JavaScript</p>
       </div>
     </footer>
